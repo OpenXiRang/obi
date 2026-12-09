@@ -1,0 +1,28 @@
+package ObiProto(
+  obiOddParity,
+  obiAddrCheck,
+  obiDataCheck,
+  obiWordAlign,
+  obiBeValid,
+  regbusRspPack
+) where
+
+import RegIf
+
+obiOddParity :: Bit n -> Bit 1
+obiOddParity d = (reduceXor d) ^ 1
+
+obiAddrCheck :: Bit aw -> Bit 1 -> Bool
+obiAddrCheck addr par = obiOddParity addr == par
+
+obiDataCheck :: Bit dw -> Bit 1 -> Bool
+obiDataCheck dat par = obiOddParity dat == par
+
+obiWordAlign :: Bit aw -> Bit aw -> Bit aw
+obiWordAlign addr lowMask = addr & invert lowMask
+
+obiBeValid :: Bit kw -> Bool -> Bool
+obiBeValid be we = not we || be /= 0
+
+regbusRspPack :: Bit dw -> Bool -> RegRsp dw
+regbusRspPack d er = RegRsp { rdata = if er then 0 else d; err = er }
