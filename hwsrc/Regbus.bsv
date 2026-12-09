@@ -52,9 +52,11 @@ module mkRegbusAdopt#(RegbusSlavePins#(aw, dw) sl)(RegTarget#(aw, dw));
   Wire#(Bool)            takeV <- mkDWire(False);
   Wire#(RegReq#(aw, dw)) takeR <- mkDWire(unpack(0));
 
-  rule step;
-    Bool v = st == 1;
-    sl.req(v, held.write, held.addr, held.wdata, held.write ? held.wstrb : 0);
+  rule send;
+    sl.req(st == 1, held.write, held.addr, held.wdata, held.write ? held.wstrb : 0);
+  endrule
+
+  rule take;
     Bit#(1) nst = st;
     Bool    nan = False;
     RegRsp#(dw) nax = ansX;
@@ -198,12 +200,15 @@ module mkRegbusTgtAdopt#(RegbusTgtPins p)(RegTarget#(32, 32));
   Wire#(Bool)            takeV <- mkDWire(False);
   Wire#(RegReq#(32, 32)) takeR <- mkDWire(unpack(0));
 
-  rule step;
+  rule send;
     p.valid(pack(st == 1));
     p.write(pack(held.write));
     p.addr(held.addr);
     p.wdata(held.write ? held.wdata : 0);
     p.wstrb(held.write ? held.wstrb : 0);
+  endrule
+
+  rule take;
     Bit#(1) nst = st;
     Bool    nan = False;
     RegRsp#(32)     nax = ansX;
