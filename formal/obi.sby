@@ -1,0 +1,15 @@
+[options]
+mode bmc
+depth 6
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read -formal mkObiFormalTop.v
+read -formal -sv obi_props.sv
+prep -top obi_props
+
+[files]
+build/mkObiFormalTop.v
+obi_props.sv

@@ -1,24 +1,34 @@
 name: obi
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: library
 lang:
 - bsv
 - bh
 identity:
-  slug: obi-xirang-bsv
+  slug: obi-openxirang-bsv
   display_name: PULP OBI v1.5 and RegBus bindings for neutral contracts
-  summary: Binds zero-wait and stalling RegIf/RegTarget contracts to OBI v1.5 and PULP RegBus interfaces, plus flat 32-bit BVI adapters.
+  summary: Binds zero-wait and stalling RegIf/RegTarget contracts to OBI v1.5 and
+    PULP RegBus interfaces, plus flat 32-bit BVI adapters.
   category: infrastructure
-  maturity: simulated
+  maturity: formal
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1
 params:
   aw:
     type: choice
-    values: [8, 16, 32]
+    values:
+    - 8
+    - 16
+    - 32
     default: 8
   dw:
     type: choice
-    values: [32, 64]
+    values:
+    - 32
+    - 64
     default: 32
+test:
+  noarea:
+  - aw
+  - dw
